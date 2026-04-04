@@ -1,0 +1,175 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>QuatumShift</title>
+    <link rel="stylesheet" href="index.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <main class="workspace">
+        <section class="executor-screen" id="executorScreen">
+          <div class="executor-frame">
+            <header class="executor-topbar">
+              <div class="executor-logo-wrap">
+                <div class="executor-logo-orb"></div>
+                <div class="executor-logo">QuantumShift</div>
+              </div>
+              <nav class="executor-links">
+                <button class="executor-link is-active" data-top-view="dashboard">Dashboard</button>
+                <button class="executor-link" data-top-view="scripts">Scripts</button>
+                <button class="executor-link" data-top-view="scripthub">ScriptHub</button>
+                <button class="executor-link" data-top-view="settings">Settings</button>
+              </nav>
+              <div class="topbar-actions">
+                <button class="attach-chip" id="attachBtn">Attach</button>
+                <button class="domain-chip" id="domainChipBtn">www.quantumshift.io</button>
+              </div>
+            </header>
+
+            <div class="executor-grid">
+              <section class="executor-main-column" id="executorMainColumn">
+                <section class="welcome-card" id="welcomeCard">
+                  <h2>Welcome to QuantumShift!</h2>
+                  <p>
+                    QuantumShift is a fast, modern executor designed to deliver smooth
+                    and reliable performance through a clean and easy-to-use interface.
+                    It was created for users who want a powerful tool without the
+                    confusion or clutter that often comes with more complex software. By
+                    focusing on simplicity and efficiency, QuantumShift allows users to
+                    quickly inject, load, and execute scripts with minimal effort. Its
+                    streamlined layout ensures that even beginners can understand how to
+                    use it, while still offering the performance and responsiveness that
+                    more experienced users expect. Stability is a key priority, meaning
+                    fewer crashes, faster execution times, and a more consistent overall
+                    experience.
+                  </p>
+                  <p>
+                    The inspiration behind QuantumShift comes from the idea of combining
+                    advanced technology with simplicity to create something that truly
+                    stands out. The name reflects both speed and innovation, with
+                    "Quantum" representing high performance and cutting-edge capability,
+                    and "Shift" symbolising a change in how executors are designed and
+                    used. The goal is to improve the standard by making a tool that
+                    feels modern, reliable, and efficient without being overwhelming.
+                    QuantumShift is built to be adaptable and future-focused, ensuring
+                    it can continue to improve and meet user needs over time. Overall,
+                    it provides a balance between power and usability, making it a
+                    dependable choice for anyone looking for a smooth and effective
+                    execution experience.
+                  </p>
+                  <button class="website-btn">Visit Website: www.quantumshift.io</button>
+                </section>
+
+                <section class="editor-panel hidden" id="editorPanel">
+                  <header class="tabbar" id="tabbar">
+                    <button class="tab is-active" data-tab-id="1">
+                      <span class="tab-title">Script 1</span>
+                      <span class="tab-close" data-close-tab="1">x</span>
+                    </button>
+                    <button class="tab" data-tab-id="2">
+                      <span class="tab-title">Script 2</span>
+                      <span class="tab-close" data-close-tab="2">x</span>
+                    </button>
+                    <button class="tab" data-tab-id="3">
+                      <span class="tab-title">Script 3</span>
+                      <span class="tab-close" data-close-tab="3">x</span>
+                    </button>
+                    <button class="tab-add" id="addTabBtn" aria-label="Add tab">+</button>
+                  </header>
+
+                  <section class="action-bar">
+                    <button class="action-btn primary" id="executeBtn">Execute</button>
+                    <button class="action-btn" id="clearBtn">Clear</button>
+                    <button class="action-btn" id="killBtn">Kill Roblox</button>
+                    <button class="action-btn" id="saveBtn">Save</button>
+                    <button class="action-btn" id="openBtn">Open</button>
+                    <button class="action-btn" id="renameBtn">Rename</button>
+                    <input class="hidden" type="file" id="openFileInput" accept=".txt,.lua,.json,.js" />
+                  </section>
+
+                  <section class="editor-wrap">
+                    <div class="editor-headline">Editor</div>
+                    <div class="editor-area">
+                      <div class="line-numbers" id="lineNumbers">1</div>
+                      <textarea id="editorInput" spellcheck="false" wrap="off"></textarea>
+                    </div>
+                  </section>
+                </section>
+
+                <section class="script-hub-panel hidden" id="scriptHubPanel">
+                  <div class="script-hub-toolbar">
+                    <input
+                      id="scriptHubSearchInput"
+                      class="script-hub-search-input"
+                      type="text"
+                      placeholder="Search scripts..."
+                      aria-label="Search scripts"
+                    />
+                    <div class="script-hub-powered">POWERED BY SCRIPTBLOX</div>
+                    <button class="script-hub-search-btn" id="scriptHubSearchBtn" type="button" aria-label="Search ScriptBlox">
+                      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <circle cx="11" cy="11" r="6.5" />
+                        <path d="M16 16l5 5" />
+                      </svg>
+                      <span>Search</span>
+                    </button>
+                  </div>
+                  <div class="script-hub-results" id="scriptHubResults">
+                    <div class="script-hub-results-placeholder" id="scriptHubPlaceholder">
+                      Loading scripts...
+                    </div>
+                  </div>
+                  <button class="script-hub-load-more hidden" id="scriptHubLoadMoreBtn" type="button">
+                    Load More Scripts
+                  </button>
+                </section>
+
+                <section class="settings-card hidden" id="settingsCard">
+                  <h3>Settings</h3>
+                  <p>Settings panel coming soon.</p>
+                </section>
+              </section>
+
+              <aside class="executor-right-column" id="executorRightColumn">
+                <section class="help-card">
+                  <h3>How to Use QuantumShift</h3>
+                  <div class="steps">
+                    <div class="step-item"><span class="step-num">1</span><p>Launch QuantumShift and open the Scripts view.</p></div>
+                    <div class="step-item"><span class="step-num">2</span><p>Paste or open your desired script in the editor.</p></div>
+                    <div class="step-item"><span class="step-num">3</span><p>Press Execute to run the script in Roblox.</p></div>
+                  </div>
+                  <button class="website-btn">Documentation</button>
+                </section>
+
+                <section class="tips-card">
+                  <h4>Tips</h4>
+                  <p>Use the Scripts tab to browse and load favorites quickly.</p>
+                  <p>Customize settings for your preferred script workflow.</p>
+                  <p>Join Discord for updates and news.</p>
+                </section>
+              </section>
+            </div>
+
+            <footer class="status" id="statusText">Build ID: 1234567890 • Network: Connected</footer>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div class="rename-modal" id="renameModal" aria-hidden="true">
+      <div class="rename-dialog" role="dialog" aria-modal="true" aria-labelledby="renameTitle">
+        <h2 id="renameTitle">Rename Script</h2>
+        <p class="rename-help">Type a new script name.</p>
+        <input id="renameInput" class="rename-input" type="text" maxlength="80" placeholder="Script name" />
+        <div class="rename-actions">
+          <button class="modal-btn" id="renameCancelBtn">Cancel</button>
+          <button class="modal-btn modal-btn-primary" id="renameConfirmBtn">Confirm</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="ui.js"></script>
+  </body>
+</html>
